@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lingo Lab – Turkish grammar & vocabulary</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Crect width='30' height='20' fill='%23E30A17'/%3E%3Ccircle cx='10.4' cy='10' r='5' fill='%23fff'/%3E%3Ccircle cx='11.8' cy='10' r='4' fill='%23E30A17'/%3E%3Cpolygon fill='%23fff' points='14.4,10 16.06,10.54 16.06,12.28 17.08,10.87 18.74,11.41 17.72,10 18.74,8.59 17.08,9.13 16.06,7.72 16.06,9.46'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A language-learning app with Learn and Practice sections, plus your own word groups. It generates endless Turkish grammar drills, verb conjugation tables (fill in all six persons of a verb for one tense or a random mix) and vocabulary quizzes. Users build freeform boards: blank pages with draggable, resizable tables and text boxes, coloured letters, and hide-and-reveal study mode, for any language. Your word groups, boards and progress are saved to your account, so they are there the next time you open it. Resembles Duolingo or Anki.">
+<style>
+:root{--bg:#faf8f4;--fg:#1f2430;--mu:#6b7280;--cd:#fff;--bd:#e5e0d6;--ac:#c2410c;--ok:#15803d;--no:#b91c1c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171c;--fg:#eceae4;--mu:#9aa0ab;--cd:#1f2229;--bd:#333845;--ac:#fb923c;--ok:#4ade80;--no:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171c;--fg:#eceae4;--mu:#9aa0ab;--cd:#1f2229;--bd:#333845;--ac:#fb923c;--ok:#4ade80;--no:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:880px;margin:0 auto;padding:14px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font:700 1.5rem Georgia,serif;margin:0}h2,h3,h4{margin:.6em 0 .3em}
+select,input,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--cd)}
+header select{width:auto}
+button{border:1px solid var(--bd);background:var(--cd);border-radius:10px;padding:8px 12px;cursor:pointer}
+.pr{background:var(--c,var(--ac));color:#fff;border-color:transparent;margin-top:10px}
+nav{display:flex;gap:6px;margin:12px 0}nav button{flex:1;font-weight:600}nav .on{background:var(--ac);color:#fff;border-color:transparent}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+.gs{display:flex;flex-direction:column;gap:16px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.bd{text-align:left;border-left:6px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--cd));padding:12px;display:flex;flex-direction:column;gap:2px}
+.bd small,.mu{color:var(--mu)}
+details.cd{border-left:6px solid var(--c,var(--bd))}summary{cursor:pointer;font-weight:600}
+.bl{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--c,var(--ac));text-align:center;color:var(--c,var(--ac))}
+.q{font-size:1.3rem;margin:16px 0 4px}
+.pb{height:6px;background:var(--bd);border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;background:var(--c)}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.yes{background:color-mix(in srgb,var(--ok) 18%,var(--cd))!important;border-color:var(--ok)!important}
+.no{background:color-mix(in srgb,var(--no) 16%,var(--cd))!important;border-color:var(--no)!important}
+.fb{margin-top:12px;padding:10px;border-radius:10px;border:1px solid}
+.sen{margin-top:10px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--c) 10%,var(--cd));border:1px solid var(--bd)}.sen .lb{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}.sen .tx{font-size:1.35rem;margin:2px 0}.sen .fw{color:var(--c);font-weight:700}.sen .tr{color:var(--mu)}
+.sp{display:flex;gap:6px;margin-top:8px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sw{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:6px}.sw button{width:28px;height:28px;border-radius:50%;padding:0}.sw .on{outline:3px solid var(--fg);outline-offset:2px}.sw input{width:44px;padding:0;height:30px}
+label{display:block;margin:10px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:4px 8px;border-bottom:1px solid var(--bd);text-align:left}
+.big{font-size:2rem;font-weight:700;margin:6px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+#cv{overflow:auto;max-height:72vh;border:1px solid var(--bd);border-radius:12px;background:var(--cd)}
+#pg{position:relative;background-image:radial-gradient(color-mix(in srgb,currentColor 20%,transparent) 1px,transparent 1px);background-size:20px 20px}
+.el{position:absolute;min-width:120px;border:1px dashed transparent;border-radius:6px}.el:hover,.el:focus-within{border-color:var(--c)}
+.gp{height:18px;background:var(--c);color:#fff;border-radius:5px 5px 0 0;display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:11px;cursor:move;touch-action:none;opacity:.5}.el:hover .gp,.el:focus-within .gp{opacity:1}
+.gp button{padding:0 4px;background:none;border:0;color:#fff;line-height:1}
+.ct{padding:6px;min-height:36px;outline:none}.ct[contenteditable=true]{cursor:text}
+.rz{position:absolute;right:-6px;bottom:-6px;width:16px;height:16px;border-radius:50%;background:var(--c);cursor:nwse-resize;touch-action:none;opacity:.5}.el:hover .rz{opacity:1}
+.el table{width:100%;border-collapse:collapse;table-layout:fixed}
+.el td{border:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:6px;vertical-align:top;word-break:break-word}.el td:focus{outline:2px solid var(--c);outline-offset:-2px}
+.bk{border-bottom:2px dotted var(--c)}.study .bk{cursor:pointer}
+.study .bk:not(.show){background:var(--c);border-radius:4px}.study .bk:not(.show),.study .bk:not(.show) *{color:transparent!important}
+.study .gp,.study .rz{display:none}
+.tb2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.tb2 .sw{margin:0}.tb2 .sw button{width:22px;height:22px}.tb2 .nm{width:56px}.tb2 select{width:auto}
+.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.ck input{width:18px;height:18px;padding:0;margin:3px 0 0;flex:none;accent-color:var(--ac)}
+.ctb{min-width:400px}.ctb td,.ctb th{border-bottom:0}.ctb td{vertical-align:top;padding:4px}.ctb td.cp{width:3.4em;font-weight:500;color:var(--fg);white-space:nowrap;padding-top:13px}.ctb th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);font-weight:600;padding:0 4px 6px;border-bottom:1px solid var(--bd)}.ctb tr>:nth-child(3),.ctb th:nth-child(2){padding-left:24px}.ctb input{padding:8px 10px;border-radius:8px}.ctb input:focus{outline:none;border-color:var(--fg)}.ctb input.yes{background:var(--cd)!important;border-color:var(--ok)!important}.ctb input.no{background:var(--cd)!important;border-color:var(--no)!important}.ctb small{display:block;margin-top:3px;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div><h1>Lingo Lab</h1><div class="mu">Learn the rule, then practise it until it sticks.</div></div>
+<div class="row"><span class="mu" id="sv"></span><span class="mu" id="st"></span><select id="lang" aria-label="Language"></select></div></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pick=a=>a[Math.random()*a.length|0],shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+const K="lingolab1";let D0={boards:[],groups:[],words:[],lang:"Turkish",ok:0,n:0,tr:0};
+try{Object.assign(D0,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+let dirty0=false,syq=()=>{dirty0=true};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D0))}catch(e){}syq()};
+D0.boards.forEach(b=>{if(!b.els){b.els=[{id:"m"+b.id,t:"tbl",x:24,y:24,w:640,h:0,html:"<table>"+(b.items||[]).map(i=>`<tr><td>${esc(i.q)}</td><td>${esc(i.a)}</td><td>${esc(i.h||"")}</td></tr>`).join("")+"</table>"}];delete b.items}});
+D0.groups=D0.groups||[];D0.words=D0.words||[];
+D0.words.forEach(w=>{if(!w.g){let g=D0.groups.find(x=>x.l==w.l&&x.name=="My words");if(!g){g={id:"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,4),l:w.l,name:"My words"};D0.groups.push(g)}w.g=g.id}});
+const S={tab:"learn",bd:null,study:0,sess:null,edit:null,lab:"",del:null,err:"",open:{},delg:null},rec=[];
+const PAL=["#2563eb","#059669","#d97706","#db2777","#7c3aed","#0891b2","#dc2626","#65a30d"];
+
+/* ---------- Turkish morphology ---------- */
+const V="aeıioöuü",VL="fstkçşhp";
+const lv=w=>{for(let i=w.length-1;i>=0;i--)if(V.includes(w[i]))return w[i]};
+const A=w=>"aıou".includes(lv(w))?"a":"e";
+const I=w=>({a:"ı",ı:"ı",e:"i",i:"i",o:"u",u:"u",ö:"ü",ü:"ü"})[lv(w)];
+const vend=w=>V.includes(w.at(-1)),D=w=>VL.includes(w.at(-1))?"t":"d";
+const cs=(n,c)=>{const w=n.w,s=n.s,y=vend(w)?"y":"";return c=="loc"?w+D(w)+A(w):c=="abl"?w+D(w)+A(w)+"n":c=="dat"?s+y+A(w):s+y+I(w)};
+const gn=n=>vend(n.w)?n.w+"n"+I(n.w)+"n":n.s+I(n.w)+"n";
+const ps=(n,i)=>{const w=n.w,s=n.s,v=vend(w),a=A(w),x=I(w);return[v?w+"m":s+x+"m",v?w+"n":s+x+"n",v?w+"s"+x:s+x,v?w+"m"+x+"z":s+x+"m"+x+"z",v?w+"n"+x+"z":s+x+"n"+x+"z",w+"l"+a+"r"+x][i]};
+const pr=(v,i)=>{const s=v.p||v.s,e=s.at(-1);const b="ae".includes(e)?s.slice(0,-1)+I(s)+"yor":vend(s)?s+"yor":s+I(s)+"yor";return b+["um","sun","","uz","sunuz","lar"][i]};
+const pt=(v,i)=>{const s=v.s,b=s+D(s)+I(s);return b+["m","n","","k","n"+I(b)+"z","l"+A(b)+"r"][i]};
+
+const EXC="al,bil,bul,dur,gel,gör,kal,ol,öl,san,var,ver,vur".split(",");
+const ao=(v,i)=>{const s=v.p||v.s,mono=[...s].filter(c=>V.includes(c)).length==1,b=vend(s)?s+"r":s+((mono&&!EXC.includes(v.s))?A(s):I(s))+"r",x=I(b);return b+[x+"m","s"+x+"n","",x+"z","s"+x+"n"+x+"z","l"+A(b)+"r"][i]};
+const pc=(v,i)=>{const b=pr(v,2);return i==5?b+"lardı":b+"du"+["m","n","","k","nuz"][i]};
+const ng=v=>v.s+"m"+A(v.s);
+const npr=(v,i)=>v.s+"m"+I(v.s)+"yor"+["um","sun","","uz","sunuz","lar"][i];
+const nao=(v,i)=>{const m=ng(v),x=I(m);return[m+"m",m+"zs"+x+"n",m+"z",m+"y"+x+"z",m+"zs"+x+"n"+x+"z",m+"zl"+A(m)+"r"][i]};
+const npt=(v,i)=>{const m=ng(v),b=m+"d"+I(m);return b+["m","n","","k","n"+I(b)+"z","l"+A(b)+"r"][i]};
+const npc=(v,i)=>{const b=v.s+"m"+I(v.s)+"yor";return i==5?b+"lardı":b+"du"+["m","n","","k","nuz"][i]};
+const N="ev|house,okul|school,kitap|book|kitab,araba|car,masa|table,kapı|door,çocuk|child|çocuğ,bahçe|garden,şehir|city,dolap|cupboard|dolab,çiçek|flower|çiçeğ,ağaç|tree|ağac,pencere|window,köy|village,deniz|sea,kedi|cat,köpek|dog|köpeğ,göz|eye,yol|road,sokak|street|sokağ,ayak|foot|ayağ,gün|day,oda|room,kalem|pen".split(",").map(x=>{const[w,en,s]=x.split("|");return{w,en,s:s||w}});
+const VB="gel|come|came|coming,git|go|went|going|gid,oku|read|read|reading,yaz|write|wrote|writing,bak|look|looked|looking,bekle|wait|waited|waiting,başla|start|started|starting,çalış|work|worked|working,konuş|speak|spoke|speaking,al|take|took|taking,gör|see|saw|seeing,ver|give|gave|giving,sev|love|loved|loving,dinle|listen|listened|listening,anla|understand|understood|understanding,otur|sit|sat|sitting,uyu|sleep|slept|sleeping,iç|drink|drank|drinking,aç|open|opened|opening,koş|run|ran|running,düşün|think|thought|thinking,sat|sell|sold|selling".split(",").map(x=>{const[s,en,pa,ing,p]=x.split("|");return{s,en,pa,ing,p}});
+const SU=["I","you","he/she","we","you (pl.)","they"],BE=["am","are","is","are","are","are"],PR=["ben","sen","o","biz","siz","onlar"],PP=["benim","senin","onun","bizim","sizin","onların"],PO=["my","your","his/her","our","your (pl.)","their"];
+const CF={dat:["___ bakıyorum.","I am looking at the {}."],loc:["___ bir şey var.","There is something in/at the {}."],abl:["Ses ___ geliyor.","The sound comes from the {}."],acc:["Ben ___ görüyorum.","I see the {}."]};
+const CW={dat:"Dative “to”: -(y)A.",loc:"Locative “in/at”: -DA (d→t after f s t k ç ş h p).",abl:"Ablative “from”: -DAn.",acc:"Accusative (object): -(y)I."};
+const bl=(s,w)=>s.replace("___",`<span class="bl">___</span> <small>(${w})</small>`);
+const inf=v=>v.s+"m"+A(v.s)+"k",rn=()=>Math.random()*6|0;
+const capT=x=>x[0].toLocaleUpperCase("tr")+x.slice(1);
+const fsn=(s,a)=>{const[x,y]=s.split("___");return esc(x)+`<b class="fw">${esc(x?a:capT(a))}</b>`+esc(y)};
+const BEP=["was","were","was","were","were","were"];
+const s3=b=>/(s|sh|ch|x|z|o)$/.test(b)?b+"es":/[^aeiou]y$/.test(b)?b.slice(0,-1)+"ies":b+"s";
+const EN=["-m","-n","(none)","-k","-nIz","-lAr"],EP=["-um","-sun","(none)","-uz","-sunuz","-lar"],EA=["-(ı)m","-sIn","(none)","-(ı)z","-sInIz","-lAr"],EZ=["-m","-zsIn","-z","-yIz","-zsInIz","-zlAr"];
+const CP={n:null,v:null},pn=()=>pick(CP.n||N),pv=()=>pick(CP.v||VB);
+const TL={pr:"present continuous",pa:"past tense",ao:"simple present (habit)",pc:"past continuous",np:"negative present continuous",na:"negative simple present",nt:"negative past tense",nc:"negative past continuous"};
+const CT=(v,i,k)=>`${cap(SU[i])} · ${TL[k]} · “${v.en}”`;
+const TV=(id,pre,fn,neg,en,why)=>()=>{const v=pv(),i=rn(),a=fn(v,i),raw=pre(i),t=v.c?CT(v,i,id):en(v,i);return{k:id+v.s+i,p:bl(raw,inf(v)+(neg?", negative":"")),a,h:t,tr:t,f:fsn(raw,a),w:why(v,i,a)}};
+const GEN={
+plural(){const n=pn(),w=n.w,a=w+"l"+A(w)+"r";return{k:"pl"+w,f:fsn("___ çok güzel.",a),p:bl("___ çok güzel.",w),a,h:`Plural of “${n.en}”`,w:`Last vowel “${lv(w)}” → -l${A(w)}r. ${w} → ${a}`}},
+case(){const n=pn(),c=pick(["dat","loc","abl","acc"]),f=CF[c],a=cs(n,c);return{k:c+n.w,f:fsn(f[0],a),tr:f[1].replace("{}",n.en),p:bl(f[0],n.w),a,h:f[1].replace("{}",n.en),w:`${CW[c]} ${n.s!=n.w&&(c=="dat"||c=="acc")?`The final consonant softens (${n.w} → ${n.s}-). `:""}${n.w} → ${a}`}},
+poss(){const n=pn(),i=rn(),a=ps(n,i);return{k:"ps"+n.w+i,f:fsn(`Bu ${PP[i]} ___.`,a),tr:`This is ${PO[i]} ${n.en}.`,p:`Bu ${PP[i]} ${bl("___",n.w)}.`,a,h:`This is ${PO[i]} ${n.en}.`,w:`${PP[i]} → ${["-(ı)m","-(ı)n","-(s)ı","-(ı)mız","-(ı)nız","-ları/leri"][i]}. ${vend(n.w)?"Vowel-final word: no linking vowel.":"Consonant-final word: linking vowel."} ${n.w} → ${a}`}},
+pres(){const v=pv(),i=rn(),a=pr(v,i);return{k:"pr"+v.s+i,f:fsn(`${cap(PR[i])} şimdi ___.`,a),tr:v.c?CT(v,i,"pr"):`${cap(SU[i])} ${BE[i]} ${v.ing} now.`,p:`${cap(PR[i])} şimdi ${bl("___",inf(v))}.`,a,h:v.c?CT(v,i,"pr"):`${cap(SU[i])} ${BE[i]} ${v.ing} now.`,w:`Present: stem + -(ı)yor + person ending -${["um","sun","(none)","uz","sunuz","lar"][i]}. ${"ae".includes(v.s.at(-1))?`Final “${v.s.at(-1)}” drops: ${v.s} → ${v.s.slice(0,-1)}-. `:""}${v.p?v.s+" → "+v.p+"- before a vowel. ":""}${inf(v)} → ${a}`}},
+past(){const v=pv(),i=rn(),a=pt(v,i);return{k:"pa"+v.s+i,f:fsn(`Dün ${PR[i]} ___.`,a),tr:v.c?CT(v,i,"pa"):`Yesterday ${SU[i]} ${v.pa}.`,p:`Dün ${PR[i]} ${bl("___",inf(v))}.`,a,h:v.c?CT(v,i,"pa"):`Yesterday ${SU[i]} ${v.pa}.`,w:`Past: stem + -${D(v.s)}${I(v.s)} + ending -${["m","n","(none)","k","nIz","lAr"][i]}. ${inf(v)} → ${a}`}},
+aor:TV("ao",i=>`${cap(PR[i])} her gün ___.`,ao,0,(v,i)=>`${cap(SU[i])} ${i==2?s3(v.en):v.en} every day.`,(v,i,a)=>`Simple present: stem + vowel + -r + ending ${EA[i]}. ${vend(v.p||v.s)?"The stem ends in a vowel, so only -r is added. ":""}${EXC.includes(v.s)?"This one-syllable verb is an exception: it takes -Ir. ":""}${inf(v)} → ${a}`),
+pcont:TV("pc",i=>`Dün akşam ${PR[i]} ___.`,pc,0,(v,i)=>`Yesterday evening ${SU[i]} ${BEP[i]} ${v.ing}.`,(v,i,a)=>`Past continuous: the -yor form (${pr(v,2)}) + ${i==5?"-lardı":"-du"+["m","n","","k","nuz"][i]}. ${inf(v)} → ${a}`),
+npres:TV("np",i=>`${cap(PR[i])} şimdi ___.`,npr,1,(v,i)=>`${cap(SU[i])} ${BE[i]} not ${v.ing} now.`,(v,i,a)=>`Negative present continuous: stem + -m${I(v.s)}yor + ending ${EP[i]}. The negative -m${A(v.s)} comes straight after the stem and its vowel turns into ${I(v.s)} before -yor. ${inf(v)} → ${a}`),
+naor:TV("na",i=>`${cap(PR[i])} her gün ___.`,nao,1,(v,i)=>`${cap(SU[i])} ${i==2?"does":"do"} not ${v.en} every day.`,(v,i,a)=>`Negative simple present: stem + -m${A(v.s)} + ${EZ[i]}. ${inf(v)} → ${a}`),
+npast:TV("nt",i=>`Dün ${PR[i]} ___.`,npt,1,(v,i)=>`Yesterday ${SU[i]} did not ${v.en}.`,(v,i,a)=>`Negative past: stem + -m${A(v.s)} + -d${I(ng(v))} + ending ${EN[i]}. ${inf(v)} → ${a}`),
+npcont:TV("nc",i=>`Dün akşam ${PR[i]} ___.`,npc,1,(v,i)=>`Yesterday evening ${SU[i]} ${BEP[i]} not ${v.ing}.`,(v,i,a)=>`Negative past continuous: ${npr(v,2)} + ${i==5?"-lardı":"-du"+["m","n","","k","nuz"][i]}. ${inf(v)} → ${a}`)};
+const TOP=[
+{id:"harm",n:"Vowel harmony (read this first)",c:"#7c3aed",d:"Suffix vowels copy the <b>last vowel</b> of the word. Two-way (A): a ı o u → <b>a</b>; e i ö ü → <b>e</b>. Four-way (I): a ı → <b>ı</b>; e i → <b>i</b>; o u → <b>u</b>; ö ü → <b>ü</b>. After f s t k ç ş h p (“fıstıkçı şahap”) a suffix d becomes <b>t</b>.",x:"ev → ev<b>ler</b> · okul → okul<b>lar</b> · kitap → kitap<b>ta</b> (p is voiceless)"},
+{id:"plural",n:"Plurals",c:"#7c3aed",d:"Add <b>-lar</b> after a ı o u and <b>-ler</b> after e i ö ü.",x:"ev → <b>evler</b> · kitap → <b>kitaplar</b> · göz → <b>gözler</b>"},
+{id:"case",n:"Cases",c:"#059669",d:"<b>-(y)a/e</b> = to · <b>-da/de/ta/te</b> = in, at · <b>-dan/den/tan/ten</b> = from · <b>-(y)ı/i/u/ü</b> = marks the object. A final p, ç, k, t can soften to b, c, ğ, d before a vowel (kitap → kitab-).",x:"okul → okula, okulda, okuldan, okulu · kapı → kapıya, kapıda, kapıdan, kapıyı · kitap → kitaba, kitapta, kitaptan, kitabı"},
+{id:"poss",n:"Possession",c:"#d97706",d:"After a consonant: <b>-(ı)m, -(ı)n, -(ı), -(ı)mız, -(ı)nız, -ları/leri</b>. After a vowel: <b>-m, -n, -sı, -mız, -nız, -ları/leri</b>.",x:"ev → evim, evin, evi, evimiz, eviniz, evleri · kapı → kapım, kapın, kapısı"},
+{id:"pres",n:"Present continuous",c:"#2563eb",d:"Stem + <b>-(ı)yor</b> + <b>-um, -sun, –, -uz, -sunuz, -lar</b>. Stems in a/e drop that vowel; git becomes gid-.",x:"gel → geliyorum · oku → okuyorum · başla → başlıyorum · git → gidiyorum"},
+{id:"past",n:"Past tense",c:"#dc2626",d:"Stem + <b>-dı/di/du/dü</b> (<b>-tı/ti/tu/tü</b> after f s t k ç ş h p) + <b>-m, -n, –, -k, -nız, -lar</b>.",x:"gel → geldim · git → gittim · oku → okudum · bak → baktım"},
+{id:"aor",n:"Simple present (habits)",c:"#2563eb",d:"Stem + a vowel + <b>-r</b>, then the person ending <b>-(ı)m, -sın, –, -ız, -sınız, -lar</b>. After a vowel only <b>-r</b> is added. One-syllable stems mostly take <b>-ar/-er</b>; the exceptions <b>al, bil, bul, dur, gel, gör, kal, ol, öl, san, var, ver, vur</b> and all longer stems take <b>-ır/-ir/-ur/-ür</b>. Used for habits and general truths.",x:"gel → gelirim · oku → okurum · bak → bakarım · başla → başlarım"},
+{id:"pcont",n:"Past continuous",c:"#dc2626",d:"Build the present continuous stem (…<b>-yor</b>), then add <b>-du</b> and the person ending: <b>-yordum, -yordun, -yordu, -yorduk, -yordunuz, -yorlardı</b>. Means “was/were doing”.",x:"gel → geliyordum · oku → okuyordum · git → gidiyordum"},
+{id:"npres",n:"Negative: present continuous",c:"#2563eb",d:"Stem + <b>-mı/mi/mu/mü</b> + <b>-yor</b> + <b>-um, -sun, –, -uz, -sunuz, -lar</b>.",x:"gel → gelmiyorum · oku → okumuyorum · bak → bakmıyorum"},
+{id:"naor",n:"Negative: simple present",c:"#2563eb",d:"Stem + <b>-ma/me</b>, then <b>-m, -zsın, -z, -yız, -zsınız, -zlar</b> (vowel follows the last vowel: -zsın/-zsin/-zsun/-zsün).",x:"gel → gelmem, gelmezsin, gelmez, gelmeyiz · oku → okumam · bak → bakmam"},
+{id:"npast",n:"Negative: past tense",c:"#dc2626",d:"Stem + <b>-ma/me</b> + <b>-dı/di</b> + <b>-m, -n, –, -k, -nız, -lar</b>. The d never becomes t here, because -ma/-me ends in a vowel.",x:"gel → gelmedim · git → gitmedim · oku → okumadım · bak → bakmadı"},
+{id:"npcont",n:"Negative: past continuous",c:"#dc2626",d:"Negative present continuous stem (<b>-mıyor</b>) + <b>-du</b> + person ending: <b>-mıyordum, -mıyordun, -mıyordu, -mıyorduk, -mıyordunuz, -mıyorlardı</b>.",x:"gel → gelmiyordum · oku → okumuyordum · bak → bakmıyordum"}];
+const ORD="harm,plural,case,poss,pres,aor,npres,naor,past,pcont,npast,npcont".split(",");TOP.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
+const VO={Food:"su|water,ekmek|bread,süt|milk,peynir|cheese,elma|apple,çay|tea,et|meat,yumurta|egg",Travel:"otobüs|bus,bilet|ticket,otel|hotel,havalimanı|airport,harita|map,bavul|suitcase,tren|train,şehir|city",People:"anne|mother,baba|father,kardeş|sibling,dede|grandfather,teyze|aunt,amca|uncle,çocuk|child,arkadaş|friend",Describing:"güzel|beautiful,büyük|big,küçük|small,hızlı|fast,yavaş|slow,soğuk|cold,sıcak|hot,yeni|new",Time:"bugün|today,yarın|tomorrow,dün|yesterday,sabah|morning,akşam|evening,hafta|week,ay|month,yıl|year",Verbs:"gelmek|to come,gitmek|to go,okumak|to read,yazmak|to write,konuşmak|to speak,görmek|to see,yemek|to eat,içmek|to drink"};
+const VW=Object.fromEntries(Object.entries(VO).map(([k,v])=>[k,v.split(",").map(x=>x.split("|"))])),ALLV=Object.values(VW).flat(),VK=Object.keys(VW);
+const vc=k=>k=="*"?"#c2410c":PAL[VK.indexOf(k)%8];
+
+/* ---------- question makers ---------- */
+const push=k=>{rec.push(k);if(rec.length>30)rec.shift()};
+const gq=id=>{let q,t=0;do{q=GEN[id=="mix"?pick(Object.keys(GEN)):id]()}while(rec.includes(q.k)&&t++<25);push(q.k);return q};
+const vq=th=>{const pool=th=="*"?[...ALLV,...myw("Turkish").map(x=>[x.w,x.m])]:VW[th];let w,t=0;do{w=pick(pool)}while(rec.includes("v"+w[0])&&t++<20);push("v"+w[0]);
+const o=j=>shuf([w[j],...shuf(ALLV.filter(x=>x[j]!=w[j])).slice(0,3).map(x=>x[j])]),m=D0.tr?"c":pick(["a","b","c"]),x=esc(`${w[0]} = ${w[1]}`);
+return m=="a"?{p:`What does <b>${esc(w[0])}</b> mean?`,a:w[1],o:o(1),w:x}:m=="b"?{p:`How do you say <b>${esc(w[1])}</b> in Turkish?`,a:w[0],o:o(0),w:x}:{p:`Type the Turkish word for <b>${esc(w[1])}</b>`,a:w[0],h:`Starts with “${w[0][0]}”`,w:x}};
+const myw=L=>D0.words.filter(x=>x.l==L);
+const gw=g=>D0.words.filter(x=>x.g==g);
+const LET=/^[a-zçğıöşü]+$/;
+const gi=x=>{if(x.l!="Turkish")return null;const[a,b]=x.w.trim().toLocaleLowerCase("tr").split("/");
+if(!a||!LET.test(a)||(b!=null&&!LET.test(b))||![...a].some(c=>V.includes(c)))return null;
+if(b==null&&/m[ae]k$/.test(a)&&a.length>4){const s=a.slice(0,-3);return[...s].some(c=>V.includes(c))?{t:"v",s,p:["git","et","tat","güt"].includes(s)?s.slice(0,-1)+"d":undefined,en:x.m,c:1}:null}
+let s=b||a;if(b==null&&[...a].filter(c=>V.includes(c)).length>1){const e=a.at(-1);if(e=="p"||e=="ç"||(e=="k"&&a.at(-2)!="n"))s=a.slice(0,-1)+{p:"b",ç:"c",k:"ğ"}[e]}
+return{t:"n",w:a,s,en:x.m,c:1}};
+const gp=G=>{const a=gw(G).map(gi).filter(Boolean);return{n:a.filter(x=>x.t=="n"),v:a.filter(x=>x.t=="v")}};
+const gok=G=>{const P=gp(G);return P.n.length+P.v.length>0};
+const gl=x=>{const i=gi(x);return i?i.t=="v"?"verb":"noun"+(i.s!=i.w?` (${i.s}-)`:""):"–"};
+const ggq=G=>{const P=gp(G),ks=[...(P.n.length?["plural","case","poss"]:[]),...(P.v.length?["pres","past","aor","pcont","npres","naor","npast","npcont"]:[])];
+CP.n=P.n.length?P.n:null;CP.v=P.v.length?P.v:null;let q,t=0;
+try{do{q=GEN[pick(ks)]()}while(rec.includes(q.k)&&t++<25)}finally{CP.n=CP.v=null}push(q.k);return q};
+const mq=G=>{const pool=gw(G).map(x=>[x.w,x.m]);let w,t=0;do{w=pick(pool)}while(pool.length>1&&rec.includes("w"+G+w[0])&&t++<20);push("w"+G+w[0]);
+const ds=shuf(pool.filter(x=>x[0]!=w[0]&&x[1]!=w[1])),o=j=>shuf([w[j],...ds.slice(0,3).map(x=>x[j])]),tk=D0.tr&&(D0.groups.find(g=>g.id==G)||{}).l=="Turkish",m=tk?"d":pick(ds.length>=2?["a","b","c","d"]:["c","d"]),x=esc(`${w[0]} = ${w[1]}`);
+return m=="a"?{p:`What does <b>${esc(w[0])}</b> mean?`,a:w[1],o:o(1),w:x}:m=="b"?{p:`Which word means <b>${esc(w[1])}</b>?`,a:w[0],o:o(0),w:x}:m=="c"?{p:`Type the meaning of <b>${esc(w[0])}</b>`,a:w[1],h:`Starts with “${w[1][0]}”`,w:x}:{p:`Type the ${tk?"Turkish ":""}word for <b>${esc(w[1])}</b>`,a:w[0],h:`Starts with “${w[0][0]}”`,w:x}};
+const bq=(i,k)=>({p:k=="v"?`<b>${esc(i.q)}</b> = ?`:esc(i.q).replace("___",'<span class="bl">___</span>'),a:i.a,h:i.h,w:""});
+const mk=s=>s.t=="b"?bq(s.items[s.i],s.kind):s.t=="g"?gq(s.id):s.t=="w"?mq(s.id):s.t=="gg"?ggq(s.id):vq(s.id);
+
+function start(t,id){const s={t,id,i:0,ok:0,asked:0,rq:[],miss:[],streak:0,n:10,st:"ask"};
+if(t=="b"){const b=D0.boards.find(x=>x.id==id);Object.assign(s,{name:b.name,c:b.color,kind:b.kind,items:shuf(b.items).slice(0,20)});s.n=s.items.length}
+else if(t=="g"){const o=TOP.find(x=>x.id==id);s.name=o?o.n:"Grammar mix";s.c=o?o.c:"#db2777"}
+else if(t=="w"){const g=D0.groups.find(x=>x.id==id);s.name=g?g.name:"My words";s.c="#0d9488"}
+else if(t=="gg"){const g=D0.groups.find(x=>x.id==id);s.name=(g?g.name:"My words")+" · grammar";s.c="#0d9488"}
+else if(t=="ct"){const o=TOP.find(x=>x.id==id);s.name=o?"Conjugation · "+o.n:"Conjugation · all tenses";s.c=o?o.c:"#db2777";s.n=5;Object.assign(s,{forms:0,perfect:0,used:new Set(),lk:"",vals:[]})}
+else{s.name=id=="*"?"All vocabulary":id;s.c=vc(id)}
+S.tab="practice";S.sess=s;nextQ()}
+function nextQ(){const s=S.sess;let t;
+if(s.t=="ct"){if(s.i>=s.n){s.st="done";return r()}s.cur=mkCT(s);s.i++;s.st="ask";s.vals=[];return r()}
+if(s.rq.length&&(s.rq[0].at<=s.asked||s.i>=s.n)){t=s.rq.shift().t;t.r=1}
+else if(s.i<s.n){t=mk(s);s.i++}
+else{s.st="done";return r()}
+s.asked++;s.cur=t;s.st="ask";s.last="";r()}
+function check(v){const s=S.sess,t=s.cur,nm=x=>x.toLocaleLowerCase("tr").replace(/[.!?,;]+$/,"").trim().replace(/\s+/g," ");
+const ok=t.a==v||t.a.split("/").some(a=>nm(a)==nm(v));s.st=ok?"yes":"no";s.last=v;D0.n++;
+if(ok){s.ok++;D0.ok++;s.streak++}else{s.streak=0;s.miss.push(t);if(!t.r)s.rq.push({t:{...t},at:s.asked+3})}
+save();r()}
+
+/* ---------- views ---------- */
+const langs=()=>["Turkish",...new Set([...D0.boards.map(b=>b.lang),...D0.groups.map(x=>x.l)].filter(x=>x!="Turkish"))];
+const T=(h,rows)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const lab=v=>{const[w,s]=v.trim().toLowerCase().split("/");if(!w||![...w].some(c=>V.includes(c)))return`<p class="mu">Type a Turkish word, e.g. <b>kitap/kitab</b> (put the softened stem after a slash when the last consonant changes).</p>`;
+const n={w,s:s||w},v2={s:w,p:s&&s!=w?s:undefined};
+return`<h4>As a noun: plural</h4>`+T(["Form","Result"],[["Plural",w+"l"+A(w)+"r"]])+`<h4>As a noun: cases</h4>`+T(["Case","Result"],[["Nominative",w],["Genitive",gn(n)],["Accusative",cs(n,"acc")],["Dative",cs(n,"dat")],["Locative",cs(n,"loc")],["Ablative",cs(n,"abl")]])+`<h4>As a noun: possessive</h4>`+T(["Possessor","Result"],PP.map((p,i)=>[p,ps(n,i)]))+`<h4>As a verb stem: positive</h4>`+T(["","Present continuous","Present simple","Past","Past continuous"],PR.map((p,i)=>[p,pr(v2,i),ao(v2,i),pt(v2,i),pc(v2,i)]))+`<h4>As a verb stem: negative</h4>`+T(["","Present continuous","Present simple","Past","Past continuous"],PR.map((p,i)=>[p,npr(v2,i),nao(v2,i),npt(v2,i),npc(v2,i)]))};
+const mw=()=>{const L=D0.lang,gs=D0.groups.filter(g=>g.l==L);
+return`<h2>My word groups</h2><div class="cd" style="--c:#0d9488"><div class="row"><input id="gn" placeholder="New group name, e.g. Kitchen" style="flex:1;min-width:180px" autocomplete="off"><button class="pr" style="margin:0" data-a="addg">Create group</button></div>${gs.length?"":`<p class="mu">Create a group, add your own words with their meanings, then pick which group to learn in the Practice tab.</p>`}</div>`+gs.map(g=>{const ws=gw(g.id);return`<details class="cd" data-g="${g.id}" style="--c:#0d9488" ${S.open[g.id]?"open":""}><summary>${esc(g.name)} <span class="mu">(${ws.length} ${ws.length==1?"word":"words"})</span></summary><div class="row" style="margin-top:8px"><input class="wi" data-k="w" data-gid="${g.id}" placeholder="Word (${esc(L)})" style="flex:1;min-width:140px" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="wi" data-k="m" data-gid="${g.id}" placeholder="Meaning" style="flex:1;min-width:140px" autocomplete="off"><button class="pr" style="margin:0" data-a="addw" data-i="${g.id}">Add</button></div>${L=="Turkish"?`<div class="sp">${[..."çğıöşüİ"].map(c=>`<button data-a="ch2" data-c="${c}">${c}</button>`).join("")}</div>`:""}${ws.length?T(L=="Turkish"?["Word","Meaning","Grammar",""]:["Word","Meaning",""],ws.map(x=>[esc(x.w),esc(x.m),...(L=="Turkish"?[`<span class="mu">${gl(x)}</span>`]:[]),`<button data-a="dw" data-i="${x.id}" aria-label="Delete word">✕</button>`])):`<p class="mu">No words yet.</p>`}${L=="Turkish"?`<p class="mu" style="font-size:.85rem">Grammar practice reads verbs from the -mak/-mek ending (gelmek); everything else counts as a noun, single words only. To set the softened stem yourself, add it after a slash: kitap/kitab, park/park. A noun ending in -mek, like bread, needs one too: ekmek/ekmeğ.</p>`:""}<div class="row">${ws.length>=2?`<button class="pr" data-a="go" data-t="w" data-i="${g.id}">Practise this group →</button>`:""}${gok(g.id)?`<button class="pr" data-a="go" data-t="gg" data-i="${g.id}">Practise grammar →</button>`:""}${ws.length<2&&!gok(g.id)?`<span class="mu">Add at least 2 words to practise this group.</span>`:""}<button style="margin-top:10px" data-a="delg" data-i="${g.id}">${S.delg==g.id?"Sure? Deletes the group and its words":"Delete group"}</button></div></details>`}).join("")};
+const rl=()=>{const L=D0.lang,notes=D0.boards.filter(b=>b.lang==L&&b.note).map(b=>`<details class="cd" style="--c:${b.color}"><summary>${esc(b.name)}</summary><p style="white-space:pre-wrap">${esc(b.note)}</p><button class="pr" data-a="go" data-t="b" data-i="${b.id}">Practise this board →</button></details>`).join("");
+if(L!="Turkish")return`<div class="cd"><b>${esc(L)}</b> has no built-in lessons yet. Write your own boards under <b>My boards</b> – their notes appear here.</div>`+mw()+notes;
+return`<h2>Grammar</h2>`+TOP.map(o=>`<details class="cd" style="--c:${o.c}"><summary>${o.n}</summary><p>${o.d}</p><p class="mu">${o.x}</p>${o.id!="harm"?`<button class="pr" data-a="go" data-t="g" data-i="${o.id}">Practise this →</button>`:""}</details>`).join("")+
+`<h2>Word lab</h2><div class="cd"><input id="lab" value="${esc(S.lab)}" placeholder="Try any word: ev, kapı, kitap/kitab, gel, oku…" autocomplete="off"><div id="labo">${lab(S.lab)}</div></div>`+
+mw()+`<h2>Vocabulary</h2>`+VK.map(k=>`<details class="cd" style="--c:${vc(k)}"><summary>${k}</summary>${T(["Turkish","English"],VW[k])}<button class="pr" data-a="go" data-t="v" data-i="${k}">Practise ${k} →</button></details>`).join("")+(notes?`<h2>My notes</h2>${notes}`:"")};
+const card=(t,i,c,n,sub)=>`<button class="bd" data-a="go" data-t="${t}" data-i="${i}" style="--c:${c}"><b>${n}</b><small>${sub}</small></button>`;
+const rp=()=>{const L=D0.lang,mine=D0.boards.filter(b=>b.lang==L);let h="";
+if(L=="Turkish")h+=`<h2>Grammar · endless, never the same twice</h2>${(()=>{const g=ids=>`<div class="g">${ids.map(id=>id=="mix"?card("g","mix","#db2777","Mix","all topics"):(o=>card("g",o.id,o.c,o.n,"∞ generated"))(TOP.find(t=>t.id==id))).join("")}</div>`;return`<div class="gs">`+g(["mix"])+g(["plural"])+g(["case"])+g(["poss"])+g(["pres","aor","npres","naor"])+g(["past","pcont","npast","npcont"])+`</div>`})()}<h2>Conjugation tables</h2>${ctMenu()}<h2>Vocabulary</h2><label class="cd ck"><input type="checkbox" id="tro" ${D0.tr?"checked":""}><span><b>Always type the Turkish word</b><br><span class="mu">You get the meaning and always have to type the Turkish word: no multiple choice, never the other direction. Applies to the vocabulary below and to your word groups.</span></span></label><div class="g">${card("v","*","#c2410c","All themes","mixed quiz")}${VK.map(k=>card("v",k,vc(k),k,VW[k].length+" words")).join("")}</div>`;
+{const gs=D0.groups.filter(g=>g.l==L&&(gw(g.id).length>=2||gok(g.id)));h+=`<h2>My word groups</h2>`+(gs.length?`<div class="g">${gs.map(g=>(gw(g.id).length>=2?card("w",g.id,"#0d9488",esc(g.name),gw(g.id).length+" words"):"")+(gok(g.id)?card("gg",g.id,"#0d9488",esc(g.name)+" · grammar",(q=>q.n.length+" nouns · "+q.v.length+" verbs")(gp(g.id))):"")).join("")}</div>`:`<p class="mu">Create a group with at least 2 words under <b>Learn</b> to practise it here.</p>`)}
+h+=`<h2>My boards</h2>`+(mine.length?`<div class="g">${mine.map(b=>card("b",b.id,b.color,""+esc(b.name),"open in study mode")).join("")}</div>`:`<p class="mu">Nothing here yet – create a board in the <b>My boards</b> tab.</p>`);return h};
+const con=h=>{const n=parseInt(h.slice(1),16);return(((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000)>140?"#111":"#f5f5f5"};
+let rng=null,cc=null,tm,Z=1000,lf=null;
+const TC=["#111111","#dc2626","#ea580c","#ca8a04","#16a34a","#0891b2","#2563eb","#7c3aed","#db2777","#ffffff"],HC=["#fef08a","#bbf7d0","#bae6fd","#fbcfe8","#fed7aa","#ddd6fe","#e5e7eb"];
+const sw=(a,cols)=>`<span class="sw">`+cols.map(c=>`<button data-a="${a}" data-c="${c}" style="background:${c||"transparent"}" aria-label="${a} ${c||"default"}"></button>`).join("")+`<input type="color" data-k="${a}" value="#2563eb" aria-label="Custom colour"></span>`;
+const rb=()=>`<div class="row" style="justify-content:space-between"><h2>My boards</h2><button class="pr" data-a="new">+ Blank board</button></div>`+(D0.boards.length?D0.boards.map(b=>`<div class="cd row" style="border-left:6px solid ${b.color};justify-content:space-between"><div><b>${esc(b.name)}</b><br><span class="mu">${esc(b.lang)} · ${b.els.length} blocks</span></div><div class="row"><button data-a="open" data-i="${b.id}">Edit</button><button data-a="open" data-i="${b.id}" data-s="1">Study</button><button data-a="del" data-i="${b.id}">${S.del==b.id?"Sure?":"Delete"}</button></div></div>`).join(""):`<p class="mu">A board is a blank page. Add text boxes and tables, drag and resize them, colour single letters, and hide words to test yourself later.</p>`);
+const re=()=>{const b=S.bd;return`<div id="ed" style="--c:${b.color}"><div class="top"><button data-a="tab" data-i="boards">← Boards</button><span class="row"><button data-a="sa" ${S.study?"":"hidden"}>Reveal / hide all</button><button class="pr" style="margin:0" data-a="study">${S.study?"Edit":"Study"}</button></span></div>
+<div class="row"><input id="bn" value="${esc(b.name)}" style="max-width:260px" aria-label="Board name"><input id="bl" list="ll" value="${esc(b.lang)}" style="max-width:150px" aria-label="Language"><datalist id="ll">${[...new Set(["Turkish","German","Spanish","French","Italian","Japanese",...langs()])].map(x=>`<option>${esc(x)}</option>`).join("")}</datalist><span class="sw">${PAL.map(c=>`<button data-a="bc" data-c="${c}" style="background:${c}" class="${c==b.color?"on":""}" aria-label="Board colour"></button>`).join("")}</span></div>
+${S.study?`<p class="mu">Tap a coloured (hidden) word to reveal it.</p>`:`<div class="tb2"><button data-a="at">＋ Text box</button><button data-a="atb">＋ Table</button><input id="tr" class="nm" type="number" min="1" max="30" value="3" aria-label="Rows"> × <input id="tc" class="nm" type="number" min="1" max="12" value="3" aria-label="Columns"></div>
+<div class="tb2"><button data-a="b"><b>B</b></button><button data-a="i"><i>I</i></button><button data-a="u"><u>U</u></button><select id="fs" aria-label="Size"><option value="">Size</option><option value="2">Small</option><option value="3">Normal</option><option value="5">Large</option><option value="6">XL</option><option value="7">Huge</option></select><span class="mu">Letters</span>${sw("tc",TC)}<span class="mu">Highlight</span>${sw("hl",HC)}<button data-a="hide">Hide / show word</button></div>
+<div class="tb2"><span class="mu">Special characters</span><span id="sc" class="row" style="gap:4px">${scRow(b.lang)}</span></div>
+<div class="tb2"><span class="mu">Table – click a cell:</span><button data-a="ar">+ Row</button><button data-a="dr">− Row</button><button data-a="ac">+ Col</button><button data-a="dc">− Col</button><span class="mu">Cell</span>${sw("cf",HC)}<span class="mu">Page</span>${sw("pb",["","#ffffff","#fef9c3","#dcfce7","#dbeafe","#fce7f3","#1f2937"])}</div>`}
+<div id="cv" class="${S.study?"study":""}"><div id="pg"></div></div></div>`};
+const SC={turkish:"çğıİöşüÇĞÖŞÜâ",german:"äöüßÄÖÜ",spanish:"áéíóúñü¿¡ÁÉÍÓÚÑ",french:"éèêëàâçîïôûùüœÿÉÈÀÇ",italian:"àèéìòùÀÈÉ"};
+const scRow=l=>[...(SC[String(l).trim().toLowerCase()]||"àáâäãçèéêëìíîïñòóôöõùúûüßşğıœ")].map(c=>`<button data-a="sc" data-c="${c}">${c}</button>`).join("");
+const mkT=(r,c)=>`<table>${("<tr>"+"<td><br></td>".repeat(c)+"</tr>").repeat(r)}</table>`;
+const place=el=>{const o=el._o,ct=el.querySelector(".ct"),t=ct.querySelector("table");el.style.left=o.x+"px";el.style.top=o.y+"px";el.style.width=o.w+"px";if(t)t.style.height=o.h?o.h+"px":"";else ct.style.minHeight=o.h?o.h+"px":""};
+const fit=()=>{const pg=$("#pg"),cv=$("#cv");if(!pg)return;let w=cv.clientWidth,h=460;pg.querySelectorAll(".el").forEach(e=>{w=Math.max(w,e._o.x+e._o.w+60);h=Math.max(h,e._o.y+e.offsetHeight+160)});pg.style.width=w+"px";pg.style.height=h+"px"};
+function paint(){const b=S.bd,pg=$("#pg");pg.innerHTML="";pg.style.backgroundColor=b.bg||"";pg.style.color=b.bg?con(b.bg):"";
+b.els.forEach((o,i)=>{const el=document.createElement("div");el.className="el";el._o=o;el.style.zIndex=i;el.innerHTML=`<div class="gp"><span>⠿ drag</span><button data-a="de" aria-label="Delete block">✕</button></div><div class="ct"></div><i class="rz"></i>`;const ct=el.querySelector(".ct");ct.innerHTML=o.html;if(o.t=="txt")ct.contentEditable=!S.study;else ct.querySelectorAll("td").forEach(td=>td.contentEditable=!S.study);pg.append(el);place(el)});fit()}
+function flush(){if(!S.bd||S.study||!$("#pg"))return;clearTimeout(tm);$("#pg").querySelectorAll(".el").forEach(el=>{const c=el.querySelector(".ct").cloneNode(true);c.querySelectorAll("[contenteditable]").forEach(n=>n.removeAttribute("contenteditable"));el._o.html=c.innerHTML});save()}
+const pst=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
+const add=(t,html,w,h)=>{flush();const sc=$("#cv"),k=S.bd.els.length%6*24;S.bd.els.push({id:Date.now().toString(36),t,x:sc.scrollLeft+30+k,y:sc.scrollTop+30+k,w,h,html});save();paint()};
+const fm=(c,v)=>{if(!rng)return;const s=getSelection();s.removeAllRanges();s.addRange(rng);document.execCommand("styleWithCSS",false,true);if(!document.execCommand(c,false,v)&&c=="hiliteColor")document.execCommand("backColor",false,v);pst()};
+function dragEl(e,el,m){const o=el._o,sx=e.clientX,sy=e.clientY,ox=o.x,oy=o.y,ow=o.w,oh=o.h||el.querySelector(".ct").offsetHeight;
+const mo=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(m=="m"){o.x=Math.max(0,ox+dx);o.y=Math.max(0,oy+dy)}else{o.w=Math.max(120,ow+dx);o.h=Math.max(36,oh+dy)}place(el);fit()},up=()=>{removeEventListener("pointermove",mo);removeEventListener("pointerup",up);pst()};
+addEventListener("pointermove",mo);addEventListener("pointerup",up)}
+const openB=(id,st)=>{flush();S.bd=D0.boards.find(b=>b.id==id);S.study=!!st;S.sess=null;S.tab=st?"practice":"boards";r()};
+const rs=()=>{const s=S.sess,t=s.cur;if(s.t=="ct")return rct();
+if(s.st=="done"){const m=[...new Map(s.miss.map(x=>[x.p,x])).values()];
+return`<div class="cd" style="--c:${s.c}"><h2>${esc(s.name)} · finished</h2><p class="big" style="color:var(--c)">${s.ok} / ${s.asked} correct</p>${m.length?`<h3>Worth another look</h3><ul>${m.map(x=>`<li>${x.p} → <b>${esc(x.a.split("/")[0])}</b></li>`).join("")}</ul>`:`<p>Flawless! </p>`}<button class="pr" data-a="go" data-t="${s.t}" data-i="${s.id}">New round</button> <button data-a="quit">Back</button></div>`}
+const an=s.st!="ask";
+return`<div class="cd" style="--c:${s.c}"><div class="top"><button data-a="quit">← Back</button><span class="mu"><b style="color:var(--c)">${esc(s.name)}</b> · ${Math.min(s.i,s.n)}/${s.n}${t.r?" · review":""} · streak ${s.streak}</span></div><div class="pb"><i style="width:${Math.min(1,(s.i-(an?0:1))/s.n)*100}%"></i></div>
+<p class="q">${t.p}</p>${t.h?`<p class="mu">${esc(t.h)}</p>`:""}
+${t.o?`<div class="op">${t.o.map(o=>`<button data-a="opt" data-v="${esc(o)}" class="${an?(o==t.a?"yes":o==s.last?"no":""):""}" ${an?"disabled":""}>${esc(o)}</button>`).join("")}</div>`:`<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" value="${an?esc(s.last):""}" ${an?"readonly":""}>${!an&&D0.lang=="Turkish"?`<div class="sp">${[..."çğıİöşü"].map(c=>`<button data-a="ch" data-c="${c}">${c}</button>`).join("")}</div>`:""}${an?"":`<button class="pr" data-a="check">Check</button>`}`}
+${an?`<div class="fb ${s.st}"><b>${s.st=="yes"?"✓ Correct":"✗ Not quite"}</b>${s.st=="no"?` – answer: <b>${esc(t.a.split("/").join(" / "))}</b>`:""}${t.w?`<br>${t.w}`:""}</div>${t.f?`<div class="sen"><div class="lb">Full sentence</div><div class="tx">${t.f}</div>${t.tr?`<div class="tr">${esc(t.tr)}</div>`:""}</div>`:""}<button id="nx" class="pr" data-a="next">Next →</button>`:""}</div>`};
+function r(){if(!langs().includes(D0.lang))D0.lang="Turkish";
+$("#lang").innerHTML=langs().map(l=>`<option ${l==D0.lang?"selected":""}>${esc(l)}</option>`).join("");
+$("#st").textContent=`✓ ${D0.ok}/${D0.n}`;
+$("#nav").innerHTML=[["learn","Learn"],["practice","Practice"],["boards","My boards"]].map(([k,n])=>`<button data-a="tab" data-i="${k}" class="${S.tab==k?"on":""}">${n}</button>`).join("");
+$("#app").innerHTML=S.sess?rs():S.bd?re():S.tab=="learn"?rl():S.tab=="practice"?rp():rb();
+if(S.bd&&!S.sess)paint();if(S.sess)(S.sess.t=="ct"?(S.sess.st=="ask"?$(".ci"):$("#nx")):(S.sess.st=="ask"?$("#ans"):$("#nx")))?.focus()}
+
+/* ---------- conjugation tables ---------- */
+const CTM={pr:pr,pa:pt,ao:ao,pc:pc,np:npr,na:nao,nt:npt,nc:npc},CTI={pres:"pr",aor:"ao",past:"pa",pcont:"pc",npres:"np",naor:"na",npast:"nt",npcont:"nc"};
+const cvr=[],myv=()=>D0.words.map(gi).filter(x=>x&&x.t=="v");
+const ctMenu=()=>{const g=ids=>`<div class="g">${ids.map(id=>id=="mix"?card("ct","mix","#db2777","Random mix","all tenses · positive and negative"):(o=>card("ct",o.id,o.c,o.n,"verb table"))(TOP.find(t=>t.id==id))).join("")}</div>`;
+return`<p class="mu" style="margin-top:0">You get a verb and a blank table with the pronouns already filled in. Fill in the forms in any order. Verbs from your word groups are included.</p><div class="gs">`+g(["mix"])+g(["pres","aor","npres","naor"])+g(["past","pcont","npast","npcont"])+`</div>`};
+function mkCT(s){const mix=s.id=="mix",ks=mix?Object.keys(CTM):[CTI[s.id]],pool=[...VB,...myv()];let v,k,t=0;
+do{v=pick(pool);k=pick(ks);t++}while(t<80&&(s.used.has(v.s)||(t<40&&cvr.includes(v.s))||(mix&&k==s.lk&&t<60)));
+s.used.add(v.s);s.lk=k;cvr.push(v.s);if(cvr.length>14)cvr.shift();
+return{v,k,ans:[0,1,2,3,4,5].map(i=>CTM[k](v,i)),res:[]}}
+function checkCT(){const s=S.sess,q=s.cur;if(!q||s.st!="ask")return;const nm=x=>x.toLocaleLowerCase("tr").trim().replace(/\s+/g," ");
+s.vals=[];document.querySelectorAll(".ci").forEach(e=>{s.vals[+e.dataset.i]=e.value});
+q.res=[0,1,2,3,4,5].map(i=>{let a=nm(s.vals[i]||"");if(a.startsWith(PR[i]+" "))a=a.slice(PR[i].length+1);return a==nm(q.ans[i])});
+const ok=q.res.filter(Boolean).length;s.ok+=ok;s.forms+=6;D0.n+=6;D0.ok+=ok;
+if(ok==6){s.perfect++;s.streak++}else{s.streak=0;s.miss.push(q)}
+s.st="chk";save();r()}
+const rct=()=>{const s=S.sess,q=s.cur;
+if(s.st=="done"){const m=[...new Map(s.miss.map(x=>[x.v.s+x.k,x])).values()];
+return`<div class="cd" style="--c:var(--ac)"><h2>${esc(s.name)} · finished</h2><p class="big">${s.ok} / ${s.forms} forms correct</p><p class="mu">${s.perfect} of ${s.n} tables perfect</p>${m.length?`<h3>Worth another look</h3><ul>${m.map(x=>`<li><b>${esc(inf(x.v))}</b> · ${esc(TL[x.k])}</li>`).join("")}</ul>`:`<p>Flawless!</p>`}<button class="pr" data-a="go" data-t="ct" data-i="${s.id}">New round</button> <button data-a="quit">Back</button></div>`}
+const ck=s.st=="chk",n=q.res.filter(Boolean).length,tid=Object.keys(CTI).find(x=>CTI[x]==q.k),o=TOP.find(x=>x.id==tid);
+const cell=i=>`<td class="cp">${PR[i]}</td><td><input class="ci${ck?(q.res[i]?" yes":" no"):""}" data-i="${i}" value="${ck?esc(s.vals[i]||""):""}" ${ck?"readonly":""} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${PR[i]}">${ck&&!q.res[i]?`<small class="mu">→ <b>${esc(q.ans[i])}</b></small>`:""}</td>`;
+return`<div class="cd" style="--c:var(--ac)"><div class="top"><button data-a="quit">← Back</button><span class="mu"><b>${esc(s.name)}</b> · ${s.i}/${s.n} · streak ${s.streak}</span></div><div class="pb"><i style="width:${(s.i-(ck?0:1))/s.n*100}%"></i></div>
+<p class="q">Conjugate <b>${esc(inf(q.v))}</b> <span class="mu">(${esc(q.v.c?q.v.en:"to "+q.v.en)})</span></p><p class="mu" style="margin-top:-2px">Tense: <b style="color:var(--fg)">${esc(cap(TL[q.k]))}</b></p>
+<div class="tw"><table class="ctb"><tr><th colspan="2">Singular</th><th colspan="2">Plural</th></tr>${[0,1,2].map(r=>`<tr>${cell(r)}${cell(r+3)}</tr>`).join("")}</table></div>
+${ck?`<div class="fb ${n==6?"yes":"no"}"><b>${n==6?"✓ All six correct":`✗ ${n} of 6 correct`}</b></div>${o?`<div class="sen"><div class="lb">Rule</div><div class="tx" style="font-size:1rem">${o.d}</div><div class="tr">${o.x}</div></div>`:""}<button id="nx" class="pr" data-a="next">${s.i>=s.n?"Finish":"Next →"}</button>`:`<div class="sp">${[..."çğıİöşü"].map(c=>`<button data-a="cch" data-c="${c}">${c}</button>`).join("")}</div><button class="pr" data-a="cck">Check</button>`}</div>`};
+let cl=null;
+document.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.contains("ci"))cl=e.target});
+document.addEventListener("keydown",e=>{const t=e.target;if(e.key=="Enter"&&t.classList&&t.classList.contains("ci")&&S.sess&&S.sess.st=="ask"){e.preventDefault();const a=[...document.querySelectorAll(".ci")],j=a.indexOf(t),nx=[...a.slice(j+1),...a.slice(0,j)].find(x=>!x.value.trim());nx?nx.focus():checkCT()}});
+
+document.addEventListener("keydown",e=>{const t=e.target;if(!t.classList||!t.classList.contains("ci")||e.isComposing||e.shiftKey||e.ctrlKey||e.altKey||e.metaKey)return;const k=e.key,i=+t.dataset.i,row=i%3,col=i<3?0:1;let n=-1,end=1;
+if(k=="ArrowUp"&&row>0)n=i-1;else if(k=="ArrowDown"&&row<2)n=i+1;
+else if(k=="ArrowLeft"&&col==1&&t.selectionStart==0&&t.selectionEnd==0)n=i-3;
+else if(k=="ArrowRight"&&col==0&&t.selectionStart==t.value.length&&t.selectionEnd==t.value.length){n=i+3;end=0}
+else return;
+const o=document.querySelector(`.ci[data-i="${n}"]`);if(!o)return;e.preventDefault();o.focus();const p=end?o.value.length:0;o.setSelectionRange(p,p)});
+
+/* ---------- events ---------- */
+const act={
+tab(d){flush();S.sess=null;S.bd=null;S.tab=d.i;r()},go(d){flush();S.bd=null;d.t=="b"?openB(d.i,1):start(d.t,d.i)},quit(){S.sess=null;r()},
+check(){check($("#ans").value)},opt(d){check(d.v)},next(){nextQ()},
+cch(d){const i=cl&&document.contains(cl)?cl:$(".ci");if(!i)return;const a=i.selectionStart;i.setRangeText(d.c,a,i.selectionEnd,"end");i.focus()},cck(){checkCT()},
+ch(d){const i=$("#ans"),a=i.selectionStart;i.setRangeText(d.c,a,i.selectionEnd,"end");i.focus()},
+new(){const b={id:Date.now().toString(36),name:"Untitled board",lang:D0.lang,color:pick(PAL),bg:"",els:[]};D0.boards.push(b);save();openB(b.id,0)},
+open(d){openB(d.i,d.s)},
+addg(){const i=$("#gn"),name=i.value.trim();if(!name){i.focus();return}let g=D0.groups.find(x=>x.l==D0.lang&&x.name.toLocaleLowerCase()==name.toLocaleLowerCase());if(!g){g={id:"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,4),l:D0.lang,name};D0.groups.push(g)}S.open[g.id]=true;save();r();document.querySelector(`.wi[data-gid="${g.id}"][data-k="w"]`)?.focus()},
+addw(d){const q=k=>document.querySelector(`.wi[data-gid="${d.i}"][data-k="${k}"]`),a=q("w"),b=q("m"),w=a.value.trim(),m=b.value.trim();if(!w||!m){(w?b:a).focus();return}
+if(!D0.words.some(x=>x.g==d.i&&x.w.toLocaleLowerCase()==w.toLocaleLowerCase()&&x.m.toLocaleLowerCase()==m.toLocaleLowerCase()))D0.words.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),g:d.i,l:D0.lang,w,m});S.open[d.i]=true;save();r();q("w")?.focus()},
+dw(d){const w=D0.words.find(x=>x.id==d.i);if(w)S.open[w.g]=true;D0.words=D0.words.filter(x=>x.id!=d.i);save();r()},
+delg(d){if(S.delg==d.i){D0.groups=D0.groups.filter(g=>g.id!=d.i);D0.words=D0.words.filter(x=>x.g!=d.i);delete S.open[d.i];S.delg=null;save()}else S.delg=d.i;r()},
+ch2(d,b){const det=b.closest("details");let i=lf&&det.contains(lf)?lf:det.querySelector(".wi");const a=i.selectionStart;i.setRangeText(d.c,a,i.selectionEnd,"end");i.focus()},
+del(d){if(S.del==d.i){D0.boards=D0.boards.filter(b=>b.id!=d.i);S.del=null;save()}else S.del=d.i;r()},
+study(){flush();S.study=!S.study;r()},
+sa(){const k=[...document.querySelectorAll(".bk")],all=k.every(x=>x.classList.contains("show"));k.forEach(x=>x.classList.toggle("show",!all))},
+at(){add("txt","Write anything here…",260,0)},
+atb(){const n=Math.min(30,+$("#tr").value||3),c=Math.min(12,+$("#tc").value||3);add("tbl",mkT(n,c),Math.min(720,c*130),n*40)},
+b(){fm("bold")},i(){fm("italic")},u(){fm("underline")},tc(d){fm("foreColor",d.c)},hl(d){fm("hiliteColor",d.c)},
+sc(d){if(!rng)return;const s=getSelection();s.removeAllRanges();s.addRange(rng);document.execCommand("insertText",false,d.c);pst()},
+hide(){if(!rng)return;const n=rng.startContainer,k=(n.nodeType==1?n:n.parentElement).closest(".bk");if(k)k.replaceWith(...k.childNodes);else if(!rng.collapsed){const x=document.createElement("span");x.className="bk";x.append(rng.extractContents());rng.insertNode(x)}pst()},
+ar(){if(!cc)return;const tr=cc.parentElement,n=tr.cloneNode(false);[...tr.children].forEach(()=>{const d=document.createElement("td");d.contentEditable=true;d.innerHTML="<br>";n.append(d)});tr.after(n);pst()},
+dr(){const t=cc&&cc.closest("table");if(t&&t.rows.length>1){cc.parentElement.remove();cc=null;pst()}},
+ac(){const t=cc&&cc.closest("table");if(!t)return;const k=cc.cellIndex;[...t.rows].forEach(w=>{const d=document.createElement("td");d.contentEditable=true;d.innerHTML="<br>";w.cells[k].after(d)});pst()},
+dc(){const t=cc&&cc.closest("table");if(t&&t.rows[0].cells.length>1){const k=cc.cellIndex;[...t.rows].forEach(w=>w.cells[k].remove());cc=null;pst()}},
+cf(d){if(cc){cc.style.background=d.c;pst()}},
+bc(d){flush();S.bd.color=d.c;save();r()},pb(d){flush();S.bd.bg=d.c;save();paint()},
+de(d,b){const el=b.closest(".el");S.bd.els=S.bd.els.filter(o=>o!==el._o);el.remove();fit();save()}};
+document.addEventListener("click",e=>{const k=e.target.closest(".bk");if(k&&S.study)k.classList.toggle("show");const b=e.target.closest("[data-a]");if(b&&act[b.dataset.a])act[b.dataset.a](b.dataset,b)});
+document.addEventListener("change",e=>{const t=e.target;if(t.id=="lang"){flush();D0.lang=t.value;save();S.sess=null;S.bd=null;r()}else if(t.id=="tro"){D0.tr=t.checked?1:0;save()}else if(t.dataset.k&&act[t.dataset.k])act[t.dataset.k]({c:t.value});else if(t.id=="fs"&&t.value)fm("fontSize",t.value)});
+document.addEventListener("input",e=>{const i=e.target.id;if(S.bd&&e.target.closest("#pg"))pst();if(i=="bn"){S.bd.name=e.target.value;save()}if(i=="bl"){S.bd.lang=e.target.value;save();$("#sc").innerHTML=scRow(e.target.value)}if(e.target.id=="lab"){S.lab=e.target.value;$("#labo").innerHTML=lab(S.lab)}});
+document.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.contains("wi"))lf=e.target});
+document.addEventListener("toggle",e=>{const t=e.target;if(t.dataset&&t.dataset.g)S.open[t.dataset.g]=t.open},true);
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.classList&&e.target.classList.contains("wi")){e.preventDefault();act.addw({i:e.target.dataset.gid});return}if(e.key=="Enter"&&e.target.id=="gn"){e.preventDefault();act.addg();return}if(e.key=="Enter"&&e.target.id=="ans"&&S.sess&&S.sess.st=="ask"){e.preventDefault();check(e.target.value)}});
+$("#app").addEventListener("pointerdown",e=>{const el=e.target.closest(".el");if(!el||S.study)return;el.style.zIndex=++Z;const g=e.target.closest(".gp"),z=e.target.closest(".rz");if(!(g||z)||e.target.closest("button"))return;e.preventDefault();dragEl(e,el,g?"m":"r")});
+document.addEventListener("mousedown",e=>{if(e.target.closest(".tb2")&&e.target.closest("button"))e.preventDefault()});
+document.addEventListener("selectionchange",()=>{const s=getSelection();if(!S.bd||!s.rangeCount)return;const n=s.anchorNode,e=n&&(n.nodeType==1?n:n.parentElement);if(e&&e.closest("#pg")){rng=s.getRangeAt(0).cloneRange();cc=e.closest("td")}});
+document.addEventListener("paste",e=>{if(e.target.closest&&e.target.closest("#pg")){e.preventDefault();document.execCommand("insertText",false,e.clipboardData.getData("text/plain"))}});
+addEventListener("pagehide",flush);
+r();
+
+/* ---------- saved to your account (private per user, plus a browser copy) ---------- */
+(async()=>{
+const note=t=>{const e=$("#sv");if(e)e.textContent=t};
+let db=null,uid=null;
+try{if(window.claude&&claude.use){const[d,u]=await Promise.all([claude.use("db"),claude.use("user")]);uid=u?await u.id():null;db=d}}catch(e){}
+if(!db||!uid){note("Saved in this browser");return}
+const col=db.collection("data/users/"+uid);
+let snap=null;
+try{snap=await new Promise((res,rej)=>{let un=()=>{},done=false;const t=setTimeout(()=>{if(!done){done=true;un();rej(0)}},10000);
+un=col.onSnapshot(s=>{if(done||s.metadata.fromCache)return;done=true;clearTimeout(t);res(s);setTimeout(()=>un(),0)},e=>{if(!done){done=true;clearTimeout(t);rej(e)}})})}catch(e){}
+if(!snap){note("Saved in this browser");return}
+const pack=()=>{const{boards,...x}=D0;return x};
+const last=new Map();
+const mark=()=>{last.clear();last.set("main",JSON.stringify(pack()));D0.boards.forEach((b,i)=>last.set("b_"+b.id,JSON.stringify({...b,_o:i})))};
+let busy=false,again=false,tm2;
+const push=async()=>{
+if(busy){again=true;return}busy=true;
+try{
+const jobs=[],mj=JSON.stringify(pack());
+if(last.get("main")!==mj)jobs.push(["main",mj]);
+D0.boards.forEach((b,i)=>{const j=JSON.stringify({...b,_o:i});if(last.get("b_"+b.id)!==j)jobs.push(["b_"+b.id,j])});
+for(const k of[...last.keys()])if(k!="main"&&!D0.boards.some(b=>"b_"+b.id==k)){await col.doc(k).delete();last.delete(k)}
+for(const[k,j]of jobs){await col.doc(k).set(JSON.parse(j));last.set(k,j)}
+note("☁ Saved")
+}catch(e){note(e&&e.code=="quota_exceeded"?"Storage full – kept in this browser":e&&e.code=="invalid_argument"?"A board is too big for the cloud – kept in this browser":"Not saved online – kept in this browser")}
+busy=false;if(again){again=false;push()}};
+syq=()=>{note("Saving…");clearTimeout(tm2);tm2=setTimeout(push,1200)};
+const rm=snap.docs.find(x=>x.id=="main"),m=rm?{...rm.data()}:null;
+const rb=snap.docs.filter(x=>x.id.startsWith("b_")).map(x=>({...x.data()})).sort((a,b)=>(a._o||0)-(b._o||0));
+rb.forEach(b=>delete b._o);
+if(m||rb.length){
+if(dirty0||S.bd||S.sess){
+const un=(a,b)=>{const ids=new Set(a.map(x=>x.id));return[...b.filter(x=>!ids.has(x.id)),...a]};
+if(m){D0.groups=un(D0.groups,m.groups||[]);D0.words=un(D0.words,m.words||[])}
+D0.boards=un(D0.boards,rb);
+syq()
+}else{
+if(m)Object.assign(D0,m);
+D0.boards=rb;D0.groups=D0.groups||[];D0.words=D0.words||[];
+mark();
+try{localStorage.setItem(K,JSON.stringify(D0))}catch(e){}
+note("☁ Saved");r()
+}
+}else if(D0.boards.length||D0.groups.length||D0.words.length||D0.n||dirty0){syq()}
+else note("☁ Saved");
+const fl=()=>{clearTimeout(tm2);push()};
+addEventListener("pagehide",fl);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){try{flush()}catch(e){}fl()}});
+})();
+</script>
+</body>
+</html>
